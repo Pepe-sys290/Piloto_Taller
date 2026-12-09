@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talleres Vulcano · Taller mecánico multimarca en Valencia · Cita online</title>
+<meta name="title-en" content="Talleres Vulcano · Multi-brand car workshop in Valencia · Book online">
+<meta name="description" content="Taller mecánico multimarca en Valencia (Benimaclet): revisiones sin perder la garantía, frenos, neumáticos, diagnosis, aire acondicionado y chapa y pintura. Presupuesto cerrado y cita online al momento.">
+<link rel="canonical" href="https://www.talleresvulcano.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Talleres Vulcano · Tu coche en manos de expertos">
+<meta property="og:description" content="Presupuesto cerrado, garantía de 12 meses y cita online en 1 minuto.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&q=75&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1014">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='25,0 75,0 100,50 75,100 25,100 0,50' fill='%23ff5f1f'/%3E%3Ctext x='50' y='70' font-size='58' font-weight='900' text-anchor='middle' fill='%23fff' font-family='Arial Narrow,Arial,sans-serif'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json" id="jsonld"></script>
+<script type="application/ld+json" id="jsonldFaq"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Talleres Vulcano"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-name">Vulcano<small data-en="car workshop">talleres · desde 1998</small></span></a>
+    <nav id="menuNav" aria-label="Principal">
+      <a href="servicios.html" data-en="Services &amp; prices">Servicios y precios</a>
+      <a href="#como" data-en="How it works">Cómo trabajamos</a>
+      <a href="#equipo" data-en="Team">Equipo</a>
+      <a href="#faq" data-en="FAQ">Preguntas</a>
+      <a href="#contacto" data-en="Find us">Contacto</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-phone js-tel" href="tel:+34962000000" data-icon="phone" data-size="18"><span>962 00 00 00</span></a>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <a class="btn btn-sm js-book" href="#cita" data-icon="calendar" data-size="17"><span data-en="Book">Pedir cita</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <img id="heroImg" alt="" fetchpriority="high">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" data-en="Multi-brand workshop · Valencia">Taller multimarca · Valencia</p>
+      <h1 id="h1" data-en="Your car in expert hands. <span class='hl'><span>No surprises.</span></span>">Tu coche en manos expertas. <span class="hl"><span>Sin sorpresas.</span></span></h1>
+      <p class="lead" data-en="Services that keep your factory warranty, brakes, tyres, diagnostics and bodywork. Fixed quote before we start and a WhatsApp when your car is ready.">Revisiones sin perder la garantía, frenos, neumáticos, diagnosis y chapa. Presupuesto cerrado antes de empezar y un WhatsApp cuando tu coche esté listo.</p>
+      <div class="cta-row">
+        <a class="btn btn-lg js-book" href="#cita" data-icon="calendar"><span data-en="Book in 1 minute">Pide cita en 1 minuto</span></a>
+        <a class="btn btn-ghost btn-lg" href="servicios.html" data-en="See prices">Ver precios</a>
+      </div>
+      <div class="hero-meta">
+        <p class="open-now" id="openNow" aria-live="polite"></p>
+        <p class="next-slot" id="nextSlot" hidden></p>
+      </div>
+      <ul class="hero-stats">
+        <li><b>4,8<span aria-hidden="true">★</span></b><span data-en="Google (sample)">Google (ejemplo)</span></li>
+        <li><b>+25</b><span data-en="years of trade">años de oficio</span></li>
+        <li><b>12</b><span data-en="months warranty">meses de garantía</span></li>
+      </ul>
+    </div>
+    <aside class="quick-card" aria-labelledby="quickTitle">
+      <h2 id="quickTitle" data-en="What does your car need?">¿Qué necesita tu coche?</h2>
+      <p data-en="Pick one and see free slots right away.">Elige y mira los huecos libres al momento.</p>
+      <div class="quick-grid" id="quickGrid"></div>
+      <a class="btn btn-block js-book" href="#cita" data-en="See all services">Ver todos los servicios</a>
+      <div class="quick-alt">
+        <a class="js-wa-direct" href="#" data-icon="whatsapp" data-size="17"><span>WhatsApp</span></a>
+        <a class="js-tel" href="tel:+34962000000" data-icon="phone" data-size="17"><span>962 00 00 00</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="perks" aria-label="Garantías" data-en-label="Guarantees">
+  <div class="wrap perks-grid" id="perks"></div>
+</section>
+
+<section id="servicios" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" data-en="Services">Servicios</p>
+        <h2 data-en="Everything your car needs, <em>under one roof</em>">Todo lo que tu coche necesita, <em>en un solo taller</em></h2>
+        <p data-en="Clear prices and how long each job takes. For 'from' prices we give you a fixed quote from your plate number.">Precios claros y lo que tarda cada trabajo. En los precios «desde», te damos presupuesto cerrado con tu matrícula.</p>
+      </div>
+      <a class="btn btn-ghost" href="servicios.html" data-en="Full price list">Todos los precios</a>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+    <div class="price-board">
+      <div class="price-board-head"><h3 data-en="Most requested">Los más pedidos</h3><span class="small" data-en="VAT included">IVA incluido</span></div>
+      <div class="fav-list" id="favList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="como" class="section dark">
+  <div class="wrap">
+    <p class="eyebrow" data-en="How we work">Cómo trabajamos</p>
+    <h2 data-en="Four steps. <em>Zero surprises.</em>">Cuatro pasos. <em>Cero sorpresas.</em></h2>
+    <p class="sub" style="max-width:620px" data-en="You always know what we're going to do, how much it costs and when it'll be ready.">Siempre sabes qué vamos a hacer, cuánto cuesta y cuándo estará listo.</p>
+    <div class="steps-grid" style="margin-top:34px">
+      <div class="step"><span class="ico" data-icon="calendar" data-size="26"></span><b data-en="Book your slot">Pide cita</b><span data-en="Online form, assistant, WhatsApp or phone. 24/7.">Formulario, asistente, WhatsApp o teléfono. A cualquier hora.</span></div>
+      <div class="step"><span class="ico" data-icon="key" data-size="26"></span><b data-en="Drop-off &amp; check">Recepción y diagnóstico</b><span data-en="Lola welcomes you, we check the car and listen to what you tell us.">Lola te recibe, revisamos el coche y escuchamos lo que nos cuentas.</span></div>
+      <div class="step"><span class="ico" data-icon="doc" data-size="26"></span><b data-en="Fixed quote">Presupuesto cerrado</b><span data-en="By WhatsApp, with photos. Nothing is done without your OK.">Por WhatsApp y con fotos. No tocamos nada sin tu aprobación.</span></div>
+      <div class="step"><span class="ico" data-icon="bell" data-size="26"></span><b data-en="Ready to go">Listo para recoger</b><span data-en="We let you know, explain what we did and give you a 12-month warranty.">Te avisamos, te explicamos lo que hemos hecho y te llevas 12 meses de garantía.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cita" class="section book">
+  <div class="wrap book-grid">
+    <div class="book-copy">
+      <p class="eyebrow" data-en="Book">Pide cita</p>
+      <h2 data-en="Your slot, <em>in under a minute</em>">Tu hueco, <em>en menos de un minuto</em></h2>
+      <p data-en="Choose how you prefer: fill in the form with our real-time availability, or tell our assistant what's wrong with your car, just like on WhatsApp.">Elige cómo prefieres: rellena el formulario con nuestra disponibilidad en tiempo real o cuéntale al asistente qué le pasa a tu coche, como en WhatsApp.</p>
+      <ul class="channels">
+        <li><span class="ico" data-icon="form"></span><div><b data-en="Online form">Formulario online</b><span data-en="Service, day, time and you're done. Confirmed instantly.">Servicio, día y hora, y listo. Confirmación al momento.</span></div></li>
+        <li><span class="ico" data-icon="chat"></span><div><b data-en="24/7 assistant">Asistente 24 h</b><span data-en="Explain the symptoms and it finds the right service and slot.">Explícale los síntomas y te busca el servicio y el hueco.</span></div></li>
+        <li><span class="ico" data-icon="whatsapp"></span><div><b>WhatsApp</b><span><a class="js-wa-direct" href="#">+34 622 00 00 00</a> · <span data-en="same assistant">el mismo asistente</span></span></div></li>
+        <li><span class="ico" data-icon="phone"></span><div><b data-en="Phone">Teléfono</b><span><a class="js-tel" href="tel:+34962000000">962 00 00 00</a> · <span data-en="in opening hours">en horario de taller</span></span></div></li>
+      </ul>
+    </div>
+
+    <div class="book-panel" id="bookPanel">
+      <div class="book-tabs" role="tablist" aria-label="Forma de pedir cita" data-en-label="How to book">
+        <button type="button" role="tab" id="tabForm" aria-controls="paneForm" aria-selected="true"><span data-icon="form" data-size="18"></span><span data-en="Form">Formulario</span></button>
+        <button type="button" role="tab" id="tabChat" aria-controls="paneChat" aria-selected="false"><span data-icon="chat" data-size="18"></span><span data-en="Assistant">Asistente</span><small>IA</small></button>
+      </div>
+
+      <!-- FORMULARIO -->
+      <div id="paneForm" role="tabpanel" aria-labelledby="tabForm">
+        <form class="wizard" id="wizard" novalidate autocomplete="on">
+          <ol class="wz-steps" id="wzSteps">
+            <li data-en="Service">Servicio</li><li data-en="Day &amp; time">Día y hora</li><li data-en="Your car">Tu coche</li><li data-en="Done">Listo</li>
+          </ol>
+
+          <div class="wz-pane" data-step="1">
+            <h3 data-en="What do you need?">¿Qué necesitas?</h3>
+            <p class="hint" data-en="Pick one or more services. If you're not sure, choose “Fault assessment”.">Marca uno o varios. Si no sabes qué le pasa, elige «Valoración de avería».</p>
+            <div class="svc-picker" id="svcPicker"></div>
+            <div class="wz-sum"><span class="tot" id="svcTotal"></span><button type="button" class="btn" id="toStep2" disabled><span data-en="Choose day">Elegir día</span></button></div>
+          </div>
+
+          <div class="wz-pane" data-step="2" hidden>
+            <h3 id="dayTitle" data-en="Choose a day">Elige día</h3>
+            <p class="hint" id="dayHint"></p>
+            <div class="days" id="days" role="group" aria-label="Días" data-en-label="Days"></div>
+            <div class="slots-head"><b id="slotsTitle"></b>
+              <label class="sr" for="mechPick" data-en="Mechanic">Mecánico</label>
+              <select id="mechPick"></select>
+            </div>
+            <div id="slots"></div>
+            <div class="wz-nav"><button type="button" class="wz-back" data-back data-icon="back" data-size="16"><span data-en="Back">Atrás</span></button><button type="button" class="btn" id="toStep3" disabled><span data-en="Continue">Continuar</span></button></div>
+          </div>
+
+          <div class="wz-pane" data-step="3" hidden>
+            <h3 data-en="Your details and your car">Tus datos y tu coche</h3>
+            <dl class="recap" id="recap"></dl>
+            <div class="f-grid">
+              <label class="field"><span data-en="Name and surname">Nombre y apellidos</span><input name="nombre" autocomplete="name" required maxlength="80" placeholder="Laura Martínez"></label>
+              <label class="field"><span data-en="Mobile phone">Teléfono móvil</span><input name="telefono" type="tel" autocomplete="tel" required maxlength="20" placeholder="611 22 33 44"></label>
+              <label class="field"><span data-en="Number plate">Matrícula</span><span class="plate-wrap"><input name="matricula" class="plate" required maxlength="10" placeholder="1234 ABC" autocapitalize="characters"></span></label>
+              <label class="field"><span data-en="Make and model">Marca y modelo</span><input name="vehiculo" required maxlength="80" placeholder="Seat Ibiza 2019" list="brandList"></label>
+              <label class="field"><span><span data-en="Mileage">Kilómetros</span> <small data-en="(optional)">(opcional)</small></span><input name="km" type="number" inputmode="numeric" min="0" max="2000000" placeholder="85000"></label>
+              <label class="field"><span><span>Email</span> <small data-en="(optional)">(opcional)</small></span><input name="email" type="email" autocomplete="email" maxlength="100" placeholder="tu@email.com"></label>
+              <div class="field full"><span data-en="While we work…">Mientras trabajamos…</span>
+                <div class="seg">
+                  <label><input type="radio" name="modalidad" value="espera" checked><span><b data-en="I'll wait">Espero en el taller</b><span data-en="Lounge with wifi and coffee">Sala con wifi y café</span></span></label>
+                  <label><input type="radio" name="modalidad" value="deja"><span><b data-en="I'll drop it off">Dejo el coche</b><span data-en="We'll WhatsApp you when it's ready">Te avisamos por WhatsApp</span></span></label>
+                </div>
+              </div>
+              <label class="field full"><span><span data-en="What's happening? Anything we should know?">¿Qué le pasa o qué debemos saber?</span> <small data-en="(optional)">(opcional)</small></span><textarea name="observaciones" rows="3" maxlength="600" placeholder="Ej.: chirría al frenar desde hace una semana" data-en-ph="E.g. squeaks when braking for a week"></textarea></label>
+              <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <label class="consent full"><input type="checkbox" name="acepto" required><span><span data-en="I accept the">Acepto la</span> <a href="privacidad.html" target="_blank" data-en="privacy policy">política de privacidad</a> <span data-en="and to be contacted about this appointment.">y que me contactéis por esta cita.</span></span></label>
+            </div>
+            <datalist id="brandList"></datalist>
+            <p class="form-error" id="formErr" hidden></p>
+            <div class="wz-nav"><button type="button" class="wz-back" data-back data-icon="back" data-size="16"><span data-en="Back">Atrás</span></button><button type="submit" class="btn" id="submitBtn"><span data-en="Confirm appointment">Confirmar cita</span></button></div>
+          </div>
+
+          <div class="wz-pane" data-step="4" hidden>
+            <div class="done-card" id="doneCard"></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- ASISTENTE -->
+      <div id="paneChat" role="tabpanel" aria-labelledby="tabChat" hidden>
+        <div class="chat" id="chat">
+          <div class="chat-head">
+            <span class="chat-av" aria-hidden="true">V</span>
+            <div><strong>Vulcano</strong><span class="chat-status" data-en="Booking assistant · online">Asistente de citas · en línea</span></div>
+            <button type="button" class="chat-reset" id="chatReset" title="Empezar de nuevo" aria-label="Empezar de nuevo">↺</button>
+          </div>
+          <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+          <div class="chat-quick" id="chatQuick"></div>
+          <form class="chat-form" id="chatForm" autocomplete="off">
+            <label class="sr" for="chatInput" data-en="Message">Mensaje</label>
+            <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Escribe un mensaje…"></textarea>
+            <button type="submit" class="chat-send" aria-label="Enviar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button>
+          </form>
+          <p class="chat-legal"><span data-en="Your details are only used to manage your appointment.">Tus datos solo se usan para gestionar tu cita.</span> <a href="privacidad.html" data-en="Privacy">Privacidad</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="taller" class="section">
+  <div class="wrap split">
+    <figure class="photo-frame"><img id="studioImg" loading="lazy" width="900" height="760" alt=""><figcaption data-en="Sample photo — replace with your own">Foto de ejemplo — sustituir por la real</figcaption></figure>
+    <div>
+      <p class="eyebrow" data-en="The workshop">El taller</p>
+      <h2 data-en="A family workshop with <em>dealer-level</em> tools">Taller de barrio con equipos <em>de concesionario</em></h2>
+      <p data-en="Since 1998 in Benimaclet. Four lifts, diagnostic tools for most brands, a 3D aligner and a high-voltage area for hybrids and EVs. And the same treatment as always: we explain things clearly and only fix what needs fixing.">Desde 1998 en Benimaclet. Cuatro elevadores, diagnosis para la mayoría de marcas, alineador 3D y zona de alta tensión para híbridos y eléctricos. Y el trato de siempre: te lo explicamos claro y solo arreglamos lo que hace falta.</p>
+      <ul class="ticks">
+        <li data-en="Manufacturer services that keep your warranty, with stamped book">Revisiones oficiales sin perder la garantía, con sello en el libro</li>
+        <li data-en="Approved parts and 12 months / 20,000 km warranty">Piezas homologadas y garantía de 12 meses o 20.000 km</li>
+        <li data-en="Pay in 3 interest-free instalments for repairs over €300">Pago en 3 meses sin intereses en reparaciones de más de 300 €</li>
+      </ul>
+      <div class="figures">
+        <div><b>+12.000</b><span data-en="cars serviced">coches atendidos</span></div>
+        <div><b>4</b><span data-en="lifts">elevadores</span></div>
+        <div><b>24 h</b><span data-en="online booking">cita online</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="equipo" class="section section-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" data-en="The team">El equipo</p>
+        <h2 data-en="The people <em>under the bonnet</em>">Quién hay <em>bajo el capó</em></h2>
+        <p data-en="Sample names and photos. Replace with your real team.">Nombres y fotos de ejemplo. Sustituir por el equipo real.</p>
+      </div>
+    </div>
+    <div class="team" id="teamGrid"></div>
+  </div>
+</section>
+
+<div class="brands" aria-label="Marcas" data-en-label="Brands"><div class="brands-track" id="brands"></div></div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" data-en="Inside the workshop">Dentro del taller</p>
+        <h2 data-en="Real work, <em>every day</em>">Trabajo de verdad, <em>cada día</em></h2>
+      </div>
+      <a class="btn btn-ghost js-insta" href="#" target="_blank" rel="noopener" data-en="Instagram">Instagram</a>
+    </div>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <p class="eyebrow center" data-en="Reviews">Opiniones</p>
+    <h2 class="center" data-en="What our <em>customers</em> say">Lo que dicen <em>nuestros clientes</em></h2>
+    <div class="reviews" id="reviews"></div>
+    <p class="center"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://maps.google.com/?q=Talleres+Vulcano+Valencia" data-en="All reviews on Google">Todas las reseñas en Google</a></p>
+  </div>
+</section>
+
+<section id="faq" class="section">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="eyebrow" data-en="FAQ">Preguntas frecuentes</p>
+      <h2 data-en="Before <em>you come</em>">Antes de <em>venir</em></h2>
+      <p class="sub" data-en="Can't find your question? Ask the assistant: it knows our prices, times and warranties.">¿No está tu duda? Pregúntale al asistente: conoce nuestros precios, plazos y garantías.</p>
+      <button type="button" class="btn btn-ghost js-ask" data-ask-es="Tengo una duda: " data-ask-en="I have a question: " data-en="Ask the assistant">Preguntar al asistente</button>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div>
+      <h2 data-en="Warning light on? Brakes squeaking?">¿Testigo encendido? ¿Chirrían los frenos?</h2>
+      <p data-en="Book a diagnosis today and get a fixed quote before we touch anything.">Pide hoy una diagnosis y recibe presupuesto cerrado antes de tocar nada.</p>
+    </div>
+    <div class="cta-row" style="margin:0">
+      <a class="btn btn-lg js-book" href="#cita" data-pre="diagnosis" data-en="Book a diagnosis">Pedir diagnosis</a>
+      <a class="btn btn-ghost btn-lg js-tel" href="tel:+34962000000" data-en="Call us">Llamar</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="section">
+  <div class="wrap">
+    <p class="eyebrow center" data-en="Find us">Dónde estamos</p>
+    <h2 class="center" data-en="In <em>Benimaclet</em>, Valencia">En <em>Benimaclet</em>, Valencia</h2>
+    <div class="contact-grid">
+      <div class="card">
+        <h3 data-en="Address">Dirección</h3>
+        <address>Talleres Vulcano<br>Carrer d'Emili Baró, 52<br>46020 Valencia</address>
+        <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" id="dirBtn" href="#" data-en="Get directions">Cómo llegar</a>
+        <h3 data-en="Contact">Contacto</h3>
+        <p><a class="js-tel" href="tel:+34962000000">962 00 00 00</a> · <a class="js-wa-direct" href="#">WhatsApp</a><br>
+        <a class="js-mail" href="mailto:citas@talleresvulcano.example">citas@talleresvulcano.example</a></p>
+        <h3 data-en="Opening hours">Horario</h3>
+        <table class="hours" id="hoursTable"></table>
+        <h3 data-en="Getting here">Cómo llegar</h3>
+        <ul class="ticks small-list">
+          <li data-en="Metro: Benimaclet (L3, L4, L6, L9) · 5 min walk">Metro: Benimaclet (L3, L4, L6, L9) · a 5 min andando</li>
+          <li data-en="Free pick-up and drop-off within 5 km (book ahead)">Recogida y entrega gratis a menos de 5 km (pídelo al reservar)</li>
+          <li data-en="Customer parking at the door">Aparcamiento para clientes en la puerta</li>
+        </ul>
+      </div>
+      <div class="map" id="mapBox">
+        <button class="btn btn-ghost" type="button" id="loadMap" data-en="Load map (Google Maps)">Cargar mapa (Google Maps)</button>
+        <p class="small" data-en="The map loads only when you click, to respect your privacy.">El mapa solo se carga al pulsar, para respetar tu privacidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-name">Vulcano<small data-en="car workshop">talleres · desde 1998</small></span></a>
+      <p class="small" data-en="Multi-brand car workshop in Benimaclet, Valencia.">Taller mecánico multimarca en Benimaclet, Valencia.</p></div>
+    <div><strong data-en="Workshop">Taller</strong>
+      <a href="servicios.html" data-en="Services &amp; prices">Servicios y precios</a><a href="#como" data-en="How we work">Cómo trabajamos</a><a href="#cita" data-en="Book">Pedir cita</a><a href="#faq" data-en="FAQ">Preguntas</a></div>
+    <div><strong data-en="Legal">Legal</strong>
+      <a href="aviso-legal.html" data-en="Legal notice">Aviso legal</a><a href="privacidad.html" data-en="Privacy policy">Política de privacidad</a><a href="cookies.html" data-en="Cookie policy">Política de cookies</a>
+      <a href="#" id="cookieSettings" data-en="Cookie settings">Configurar cookies</a></div>
+    <div><strong data-en="Follow us">Síguenos</strong><div class="socials js-socials"></div></div>
+  </div>
+  <p class="copy small">© <span class="js-year"></span> Talleres Vulcano · <span data-en="Website with sample content (fictitious data).">Web con contenido de ejemplo (datos ficticios).</span></p>
+</footer>
+
+<a class="book-float js-book" href="#cita" aria-label="Pedir cita" data-en-label="Book" data-icon="calendar" data-size="24"><span data-en="Book">Pedir cita</span></a>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Galería"><button type="button" id="lbClose" aria-label="Cerrar">×</button><img alt=""></div>
+
+<div class="cookie" id="cookieBar" role="dialog" aria-label="Cookies" hidden>
+  <p data-en="We use only essential technologies. Google Maps (which may set cookies) loads only if you accept or press the map button.">Usamos solo tecnologías esenciales. Google Maps (que puede instalar cookies) solo se carga si aceptas o pulsas el botón del mapa.</p>
+  <div><button class="btn btn-ghost btn-sm" type="button" data-cookie="no" data-en="Reject">Rechazar</button>
+  <button class="btn btn-sm" type="button" data-cookie="yes" data-en="Accept">Aceptar</button>
+  <a href="cookies.html" data-en="More info">Más información</a></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/common.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cita.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

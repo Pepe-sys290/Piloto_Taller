@@ -1,0 +1,14 @@
+{
+  "name": "vulcano-piloto-server",
+  "version": "1.0.0",
+  "description": "Servidor del piloto: web, asistente de citas, formulario y panel del taller",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "private": true
+}

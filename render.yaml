@@ -1,0 +1,31 @@
+# Despliegue en Render (https://render.com): web + formulario de cita + asistente + panel en un solo servicio.
+# Pasos en docs/despliegue.md. Render lee este archivo al crear un "Blueprint" desde el repositorio.
+services:
+  - type: web
+    name: vulcano-taller
+    runtime: node
+    region: frankfurt            # el más cercano a España
+    plan: free                   # gratis: se "duerme" tras 15 min sin visitas y la base de datos de demo se reinicia al despertar
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    autoDeploy: true             # cada cambio en la rama main se publica solo
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: PANEL_PIN           # el PIN del panel: elígelo tú al crear el servicio
+        sync: false
+      - key: ANTHROPIC_API_KEY   # clave de la IA (console.anthropic.com), solo para el asistente. El formulario y el panel funcionan sin ella
+        sync: false
+      # Límites (opcionales; estos son los valores por defecto)
+      - key: FORM_LIMIT_PER_IP
+        value: "6"               # citas por formulario por persona cada hora
+      - key: FORM_LIMIT_PER_DAY
+        value: "200"             # citas por formulario en total cada 24 horas
+      - key: CHAT_LIMIT_PER_IP
+        value: "40"              # mensajes al asistente por persona cada 10 minutos
+      - key: CHAT_LIMIT_PER_DAY
+        value: "1000"            # mensajes al asistente en total cada 24 horas
