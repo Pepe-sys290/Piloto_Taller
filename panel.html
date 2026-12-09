@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel del taller · Talleres Vulcano</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='25,0 75,0 100,50 75,100 25,100 0,50' fill='%23ff5f1f'/%3E%3Ctext x='50' y='70' font-size='58' font-weight='900' text-anchor='middle' fill='%23fff' font-family='Arial Narrow,Arial,sans-serif'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+
+<!-- Acceso -->
+<section id="login" class="login" hidden>
+  <form id="loginForm" class="login-card">
+    <span class="mark">V</span>
+    <h1>Panel del taller</h1>
+    <p class="muted">Talleres Vulcano</p>
+    <label>PIN de acceso<input type="password" name="pin" inputmode="numeric" autocomplete="current-password" required autofocus></label>
+    <p class="err" id="loginErr" hidden></p>
+    <button class="btn primary block" type="submit">Entrar</button>
+    <p class="muted tiny">Demo: PIN 1234</p>
+  </form>
+</section>
+
+<!-- App -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand"><span class="mark">V</span><div><strong>Vulcano</strong><span>Panel del taller</span></div></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="agenda" aria-selected="true">Agenda</button>
+      <button role="tab" data-tab="equipo" aria-selected="false">Equipo</button>
+      <button role="tab" data-tab="ajustes" aria-selected="false">Ajustes</button>
+    </nav>
+    <div class="top-actions">
+      <span class="live" id="live" title="Se actualiza sola cada pocos segundos"><i></i><span>En directo</span></span>
+      <a class="btn ghost sm" href="/" target="_blank" rel="noopener">Ver web</a>
+      <button class="btn primary" type="button" id="newRes">+ Nueva cita</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- AGENDA -->
+    <section id="tab-agenda" class="tab-panel">
+      <div class="daybar">
+        <button class="icon" type="button" id="prevDay" aria-label="Día anterior">‹</button>
+        <input type="date" id="dayPick" aria-label="Fecha">
+        <button class="icon" type="button" id="nextDay" aria-label="Día siguiente">›</button>
+        <button class="btn ghost sm" type="button" id="todayBtn">Hoy</button>
+        <h2 id="dayTitle"></h2>
+      </div>
+      <div class="week" id="week"></div>
+
+      <div class="kpis" id="kpis"></div>
+      <div class="alert" id="pendingBox" hidden></div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Agenda por mecánico</h3><span class="muted tiny" id="occLegend"></span></div>
+        <div id="occ" class="occ-wrap"></div>
+      </div>
+
+      <div class="panel list-panel">
+        <div class="panel-head">
+          <h3>Coches del día</h3>
+          <div class="filters">
+            <select id="staffFilter" aria-label="Mecánico"><option value="">Todo el taller</option></select>
+            <input type="search" id="q" placeholder="Buscar matrícula, nombre, teléfono…" aria-label="Buscar">
+            <label class="chk"><input type="checkbox" id="showCancelled"> Ver canceladas</label>
+          </div>
+        </div>
+        <div id="resList"></div>
+      </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="tab-equipo" class="tab-panel" hidden>
+      <div class="zone-sum" id="staffSum"></div>
+      <div class="team-grid">
+        <div class="panel">
+          <div class="panel-head"><h3>Equipo</h3><span class="muted tiny">Cada mecánico solo recibe los trabajos de sus especialidades y los días que trabaja. Sin especialidades (p. ej. recepción) no recibe citas.</span></div>
+          <div id="staffList"></div>
+        </div>
+        <form class="panel form" id="staffForm">
+          <h3 id="staffFormTitle">Añadir persona</h3>
+          <input type="hidden" name="id">
+          <label>Nombre y apellido<input name="nombre" required maxlength="60" placeholder="Ej.: Sergio Mora"></label>
+          <label>Puesto<input name="rol" maxlength="60" placeholder="Mecánico, electromecánico, chapista…"></label>
+          <fieldset class="checks"><legend>Especialidades (qué trabajos puede hacer)</legend><div id="catChecks"></div></fieldset>
+          <fieldset class="checks"><legend>Días que no trabaja</legend><div id="dayChecks" class="days"></div></fieldset>
+          <label class="chk"><input type="checkbox" name="activo" checked> Activo/a (recibe citas)</label>
+          <p class="err" id="staffErr" hidden></p>
+          <div class="row-btns">
+            <button class="btn primary" type="submit">Guardar</button>
+            <button class="btn ghost" type="button" id="staffCancel" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="tab-ajustes" class="tab-panel" hidden>
+      <form class="panel form narrow" id="settingsForm">
+        <h3>Reglas de las citas</h3>
+        <p class="muted">Las usan el formulario de la web, el asistente (web, WhatsApp y teléfono) y la asignación automática de mecánico. El tiempo de cada trabajo sale de los servicios (en <code>web/js/data.js</code>).</p>
+        <label>Cada cuántos minutos se ofrecen horas de entrada<input type="number" name="intervaloMin" min="5" max="60" step="5"></label>
+        <label>Margen entre coches del mismo mecánico (min)<input type="number" name="margenMin" min="0" max="60" step="5"><small class="muted">Recepción, prueba en carretera y limpieza del puesto antes del siguiente coche.</small></label>
+        <label>Antelación mínima para pedir cita online (min)<input type="number" name="antelacionMinMin" min="0" max="1440" step="15"></label>
+        <label>Duración máxima que se confirma sola (min)<input type="number" name="duracionMaxAgenteMin" min="30" max="600" step="15"><small class="muted">Los trabajos más largos, y los que requieren presupuesto (distribución, embrague, chapa), quedan como "pendientes" para que los confirméis vosotros.</small></label>
+        <p class="err" id="settingsErr" hidden></p>
+        <button class="btn primary" type="submit">Guardar ajustes</button>
+      </form>
+      <div class="panel narrow">
+        <h3>Datos de demostración</h3>
+        <p class="muted">Borra todas las citas y el equipo actuales y vuelve a cargar los datos de ejemplo. Útil antes de una presentación.</p>
+        <button class="btn danger" type="button" id="resetDemo">Restablecer datos de demo</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal de cita -->
+<dialog id="resDlg" class="dlg">
+  <form id="resForm" method="dialog">
+    <div class="dlg-head"><h3 id="resTitle">Nueva cita</h3><button class="icon" type="button" data-close aria-label="Cerrar">×</button></div>
+    <p class="meta" id="resMeta"></p>
+    <div class="g3">
+      <label>Fecha<input type="date" name="fecha" required></label>
+      <label>Hora de entrada<input type="time" name="hora" required list="timeList" step="300"></label>
+      <label>Tiempo de taller (min)<input type="number" name="duracion" min="5" max="600" step="5" required></label>
+    </div>
+    <datalist id="timeList"></datalist>
+    <fieldset class="svc-pick">
+      <legend>Trabajos</legend>
+      <div id="svcPick" class="svc-grid"></div>
+      <p class="tiny total" id="svcTotal"></p>
+    </fieldset>
+    <div class="g2">
+      <label>Mecánico<select name="profesional"></select></label>
+      <label>Estado<select name="estado">
+        <option value="confirmada">Confirmada</option><option value="pendiente">Pendiente (presupuesto)</option><option value="en_taller">En taller</option>
+        <option value="listo">Listo para recoger</option><option value="entregado">Entregado</option><option value="no_presentado">No vino</option><option value="cancelada">Cancelada</option></select></label>
+    </div>
+    <p class="tiny muted" id="suggest"></p>
+    <fieldset class="car-box">
+      <legend>Vehículo</legend>
+      <div class="g3c">
+        <label>Matrícula<input name="matricula" class="plate-in" required maxlength="10" placeholder="1234 ABC"></label>
+        <label>Marca y modelo<input name="vehiculo" required maxlength="80" placeholder="Seat Ibiza 2019"></label>
+        <label>Km<input name="km" type="number" min="0" max="2000000" placeholder="85000"></label>
+      </div>
+      <div class="seg-p">
+        <label class="chk"><input type="radio" name="modalidad" value="espera" checked> Espera en el taller</label>
+        <label class="chk"><input type="radio" name="modalidad" value="deja"> Deja el coche</label>
+      </div>
+    </fieldset>
+    <div class="g3c">
+      <label>Nombre y apellido(s)<input name="nombre" required maxlength="80" placeholder="Ej.: Laura Martínez"></label>
+      <label>Teléfono<input name="telefono" type="tel" required maxlength="20" placeholder="Ej.: 611 22 33 44"></label>
+      <label>Email<input name="email" type="email" maxlength="100" placeholder="(opcional)"></label>
+    </div>
+    <label>Lo que cuenta el cliente<textarea name="observaciones" rows="2" maxlength="600" placeholder="Síntomas, desde cuándo, trae neumáticos…"></textarea></label>
+    <label>Notas del taller <small class="muted">(diagnóstico, presupuesto, piezas pedidas… no las ve el cliente)</small><textarea name="notasInternas" rows="2" maxlength="600"></textarea></label>
+    <div class="warn" id="resWarn" hidden></div>
+    <p class="err" id="resErr" hidden></p>
+    <div class="dlg-foot">
+      <button class="btn danger ghost" type="button" id="resDelete" hidden>Eliminar</button>
+      <a class="btn ghost" id="resWa" target="_blank" rel="noopener" hidden>💬 Avisar por WhatsApp</a>
+      <span class="grow"></span>
+      <button class="btn ghost" type="button" data-close>Cerrar</button>
+      <button class="btn primary" type="submit" id="resSave">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>

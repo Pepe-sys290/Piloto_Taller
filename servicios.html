@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servicios y precios · Talleres Vulcano · Taller mecánico en Valencia</title>
+<meta name="title-en" content="Services & prices · Talleres Vulcano · Car workshop in Valencia">
+<meta name="description" content="Precios y tiempos de todos los servicios de Talleres Vulcano en Valencia: cambio de aceite, revisión oficial, pre-ITV, frenos, neumáticos, diagnosis, aire acondicionado, distribución, embrague y chapa y pintura. Pide cita online.">
+<link rel="canonical" href="https://www.talleresvulcano.example/servicios.html">
+<meta property="og:title" content="Servicios y precios · Talleres Vulcano">
+<meta property="og:image" content="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&q=75&w=1200">
+<meta name="theme-color" content="#0e1014">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='25,0 75,0 100,50 75,100 25,100 0,50' fill='%23ff5f1f'/%3E%3Ctext x='50' y='70' font-size='58' font-weight='900' text-anchor='middle' fill='%23fff' font-family='Arial Narrow,Arial,sans-serif'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-servicios">
+<a class="skip" href="#secView" data-en="Skip to services">Saltar a los servicios</a>
+
+<header class="site-header solid-always">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Talleres Vulcano"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-name">Vulcano<small data-en="car workshop">talleres · desde 1998</small></span></a>
+    <nav id="menuNav" aria-label="Principal">
+      <a href="servicios.html" aria-current="page" data-en="Services &amp; prices">Servicios y precios</a>
+      <a href="index.html#como" data-en="How it works">Cómo trabajamos</a>
+      <a href="index.html#equipo" data-en="Team">Equipo</a>
+      <a href="index.html#faq" data-en="FAQ">Preguntas</a>
+      <a href="index.html#contacto" data-en="Find us">Contacto</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-phone js-tel" href="tel:+34962000000" data-icon="phone" data-size="18"><span>962 00 00 00</span></a>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <a class="btn btn-sm" href="index.html#cita" data-icon="calendar" data-size="17"><span data-en="Book">Pedir cita</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <img id="pageHeroImg" alt="">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="eyebrow" data-en="Talleres Vulcano · Valencia">Talleres Vulcano · Valencia</p>
+        <h1 data-en="Services <em>&amp; prices</em>">Servicios <em>y precios</em></h1>
+        <p class="lead" data-en="Every service with its price and workshop time. Where it says 'from', the price depends on your model: we give you a fixed quote from your number plate before starting. Tap 'Book' on any service and choose your slot.">Cada servicio con su precio y su tiempo de taller. Donde pone «desde», el precio depende de tu modelo: te damos presupuesto cerrado con la matrícula antes de empezar. Pulsa «Reservar» en cualquier servicio y elige tu hueco.</p>
+      </div>
+      <div class="page-hero-aside">
+        <a class="btn" href="index.html#cita" data-icon="calendar" data-size="17"><span data-en="Book an appointment">Pedir cita</span></a>
+        <button class="btn btn-ghost" type="button" id="printBtn" data-icon="doc" data-size="17"><span data-en="Download price list (PDF)">Descargar precios (PDF)</span></button>
+      </div>
+    </div>
+  </section>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <div class="svc-bar" id="svcBar">
+    <div class="wrap">
+      <nav class="sec-tabs" id="secTabs" aria-label="Categorías de servicios" data-en-label="Service categories"></nav>
+      <div class="svc-tools">
+        <label class="search"><span class="sr" data-en="Search services">Buscar servicios</span><input id="svcSearch" type="search" placeholder="Buscar: aceite, ITV, frenos, embrague…" data-en-ph="Search: oil, MOT, brakes, clutch…"></label>
+        <div class="chips" id="tagChips" role="group" aria-label="Filtros" data-en-label="Filters"></div>
+        <button type="button" class="link-btn" id="clearFilters" hidden data-en="Clear filters">Quitar filtros</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap svc-main">
+    <div id="secView" class="sec-view" aria-live="polite" tabindex="-1"></div>
+    <nav class="sec-pager" id="secPager" aria-label="Cambiar de categoría" data-en-label="Change category"></nav>
+    <p class="note" data-en="Prices include VAT. Workshop times are approximate. 'From' prices depend on the model and are confirmed with a fixed quote before starting; nothing is done without your approval. 12-month warranty on parts and labour. Photos are illustrative.">Precios con IVA incluido. Los tiempos de taller son aproximados. Los precios «desde» dependen del modelo y se confirman con presupuesto cerrado antes de empezar: no hacemos nada sin tu aprobación. Garantía de 12 meses en piezas y mano de obra. Fotos orientativas.</p>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div>
+      <h2 data-en="Not sure what your car needs?">¿No sabes qué necesita tu coche?</h2>
+      <p data-en="Book a fault assessment: we take a look and give you a fixed quote. Free.">Pide una valoración de avería: lo miramos y te damos presupuesto cerrado. Gratis.</p>
+    </div>
+    <div class="cta-row" style="margin:0">
+      <button type="button" class="btn btn-lg" data-book-pre="valoracion" data-en="Book an assessment">Pedir valoración</button>
+      <a class="btn btn-ghost btn-lg js-tel" href="tel:+34962000000" data-en="Call us">Llamar</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-name">Vulcano<small data-en="car workshop">talleres · desde 1998</small></span></a>
+      <p class="small">Carrer d'Emili Baró, 52 · 46020 Valencia<br><a class="js-tel" href="tel:+34962000000">962 00 00 00</a></p></div>
+    <div><strong data-en="Workshop">Taller</strong>
+      <a href="index.html" data-en="Home">Inicio</a><a href="servicios.html" data-en="Services &amp; prices">Servicios y precios</a><a href="index.html#cita" data-en="Book">Pedir cita</a><a href="index.html#contacto" data-en="Find us">Contacto</a></div>
+    <div><strong data-en="Legal">Legal</strong>
+      <a href="aviso-legal.html" data-en="Legal notice">Aviso legal</a><a href="privacidad.html" data-en="Privacy policy">Política de privacidad</a><a href="cookies.html" data-en="Cookie policy">Política de cookies</a></div>
+    <div><strong data-en="Follow us">Síguenos</strong><div class="socials js-socials"></div></div>
+  </div>
+  <p class="copy small">© <span class="js-year"></span> Talleres Vulcano · <span data-en="Website with sample content (fictitious data).">Web con contenido de ejemplo (datos ficticios).</span></p>
+</footer>
+
+<!-- Versión para imprimir / PDF: solo se ve al imprimir -->
+<div id="printList" class="print-list"></div>
+
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/common.js"></script>
+<script src="js/servicios.js"></script>
+</body>
+</html>
