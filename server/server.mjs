@@ -305,7 +305,10 @@ function serveStatic(req, res, url) {
 }
 
 http.createServer(async (req, res) => {
-  const url = new URL(req.url, "http://localhost");
+  // rutas raras ("//", "//x") no deben tumbar el servidor: se tratan como relativas y, si aun así fallan, 400
+  let url;
+  try { url = new URL(String(req.url || "/").replace(/^\/{2,}/, "/"), "http://localhost"); }
+  catch { res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" }); return res.end("Petición no válida"); }
   if (url.pathname === "/healthz") { res.writeHead(200, { "Content-Type": "text/plain" }); return res.end("ok"); } // para el control de salud del hosting
   try {
     if (await whatsappRoute(req, res, url)) return;
